@@ -63,7 +63,7 @@ const authForms=next=>`<p class="auth-jump">Première commande ? <a class="link"
   <label class="check"><input type="checkbox" id="r-news"> Recevoir la newsletter (conseils et offres, un e-mail par mois)</label>
   <div class="field"><label class="check"><input type="checkbox" id="r-cgu" data-rule="checked" aria-describedby="r-cgu-err"> J'accepte les <a class="link" href="#cgu">conditions générales d'utilisation</a></label><span class="err" id="r-cgu-err"></span></div>
   <button class="btn btn-primary btn-block" type="submit">Créer mon compte</button>
-  <p class="t-cap">Vos informations servent uniquement à traiter vos commandes et à gérer votre compte. <a class="link" href="#mentions">Politique de confidentialité</a></p></form>
+  <p class="t-cap">Vos informations servent uniquement à traiter vos commandes et à gérer votre compte. <a class="link" href="#confidentialite">Politique de confidentialité</a></p></form>
 </div>`;
 /* Dates et statut des commandes */
 const JOURS=['dimanche','lundi','mardi','mercredi','jeudi','vendredi','samedi'],MOIS=['janvier','février','mars','avril','mai','juin','juillet','août','septembre','octobre','novembre','décembre'];

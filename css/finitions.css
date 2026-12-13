@@ -75,3 +75,19 @@ html:not(.yz-nav) .hero .t-over,html:not(.yz-nav) .hero h1,html:not(.yz-nav) .he
   .ck-p{font-size:13.5px;margin-bottom:14px}
 }
 @media (prefers-reduced-motion:reduce){.ck{transition:none}}
+
+/* Pages légales détaillées (CGV, CGU, confidentialité, cookies) */
+.lg-body ul{margin:0 0 14px;padding-left:20px;display:grid;gap:6px;color:var(--text-secondary);max-width:72ch}
+.lg-body li::marker{color:var(--text-primary)}
+.lg-body b{color:var(--text-primary)}
+.lg-box{border:1px solid var(--y-line,#ddd);border-radius:14px;padding:20px 22px;margin:6px 0 16px;background:#fff;max-width:76ch}
+.lg-box p:last-child{margin-bottom:0}
+.lg-form p{color:var(--text-primary)}
+.lg-tw{overflow-x:auto;margin:6px 0 16px;max-width:80ch}
+.lg-t{width:100%;border-collapse:collapse;font-size:14px;line-height:1.45}
+.lg-t th,.lg-t td{border:1px solid var(--y-line,#ddd);padding:10px 12px;text-align:left;vertical-align:top}
+.lg-t thead th{background:var(--y-paper,#f4f3ef);font-weight:600}
+.lg-t tbody th{font-weight:600;color:var(--text-primary)}
+.lg-t td{color:var(--text-secondary)}
+.lg-links{margin-top:40px;padding-top:20px;border-top:1px solid var(--y-line,#ddd);font-size:14px}
+.legal .toc ol{max-height:calc(100vh - 160px);overflow:auto}

@@ -42,5 +42,8 @@ Informations clés :
 ## Optional
 
 - [Conditions générales de vente](https://yuzaa.vercel.app/cgv)
-- [Mentions légales et confidentialité](https://yuzaa.vercel.app/mentions)
+- [Conditions générales d'utilisation](https://yuzaa.vercel.app/cgu)
+- [Mentions légales](https://yuzaa.vercel.app/mentions)
+- [Politique de confidentialité](https://yuzaa.vercel.app/confidentialite)
+- [Politique cookies](https://yuzaa.vercel.app/cookies)
 - [Plan du site](https://yuzaa.vercel.app/sitemap.xml)

@@ -271,7 +271,10 @@ ${data.ARTS.map(a => `- [${a.t}](${SITE}/article-${a.id}) : ${a.ex}`).join('\n')
 ## Optional
 
 - [Conditions générales de vente](${SITE}/cgv)
-- [Mentions légales et confidentialité](${SITE}/mentions)
+- [Conditions générales d'utilisation](${SITE}/cgu)
+- [Mentions légales](${SITE}/mentions)
+- [Politique de confidentialité](${SITE}/confidentialite)
+- [Politique cookies](${SITE}/cookies)
 - [Plan du site](${SITE}/sitemap.xml)
 `);
 

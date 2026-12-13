@@ -87,6 +87,14 @@
       "destination": "/pages/mentions.html"
     },
     {
+      "source": "/confidentialite",
+      "destination": "/pages/confidentialite.html"
+    },
+    {
+      "source": "/cookies",
+      "destination": "/pages/cookies.html"
+    },
+    {
       "source": "/article-boisson-energisante",
       "destination": "/pages/article-boisson-energisante.html"
     },
@@ -111,7 +119,7 @@
       "destination": "/pages/article-rush-latte.html"
     },
     {
-      "source": "/(compte|compte-commandes|suivi|compte-profil|merci|panier|connexion|livraison|paiement|confirmation|merci-newsletter)",
+      "source": "/(compte|compte-commandes|suivi|compte-profil|merci|panier|connexion|livraison|paiement|confirmation|retractation|merci-newsletter)",
       "destination": "/app.html"
     }
   ],
@@ -177,8 +185,8 @@
           "value": "camera=(), microphone=(), geolocation=()"
         },
         {
-          "key": "Content-Security-Policy",
-          "value": "frame-ancestors 'self' https://mohamed-haddouche.vercel.app http://localhost:3100"
+          "key": "X-Frame-Options",
+          "value": "SAMEORIGIN"
         },
         {
           "key": "Strict-Transport-Security",

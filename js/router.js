@@ -1,6 +1,6 @@
 /* yuzaa · router.js
    Navigation sans rechargement : routes, titres de page, ancres et rendu. */
-const ROUTES=[['accueil','Accueil'],['infusions','Nos infusions (catalogue)'],['produit-eveil','Produit · Éveil'],['produit-focus','Produit · Focus'],['produit-rush','Produit · Rush'],['coffrets','Coffrets'],['coffret-decouverte','Coffret Découverte'],['coffret-partiels','Pack Partiels'],['coffret-boule','Boule à thé portable'],['pros','Nos offres B2B'],['histoire','Histoire & producteurs'],['engagements','Nos engagements'],['blog','Blog'],['article','Article de blog'],['compte','Mon compte'],['compte-commandes','Compte · mes commandes'],['suivi','Compte · suivi de colis'],['compte-profil','Compte · profil et adresse'],['merci','Merci (après inscription)'],['panier','Panier'],['connexion','Commande · connexion'],['livraison','Commande · livraison'],['paiement','Commande · paiement'],['confirmation','Confirmation'],['faq','FAQ'],['contact','Contact'],['cgv','CGV'],['cgu','CGU'],['mentions','Mentions légales'],['merci-newsletter','Merci (newsletter)'],['page-inexistante','Page 404']];
+const ROUTES=[['accueil','Accueil'],['infusions','Nos infusions (catalogue)'],['produit-eveil','Produit · Éveil'],['produit-focus','Produit · Focus'],['produit-rush','Produit · Rush'],['coffrets','Coffrets'],['coffret-decouverte','Coffret Découverte'],['coffret-partiels','Pack Partiels'],['coffret-boule','Boule à thé portable'],['pros','Nos offres B2B'],['histoire','Histoire & producteurs'],['engagements','Nos engagements'],['blog','Blog'],['article','Article de blog'],['compte','Mon compte'],['compte-commandes','Compte · mes commandes'],['suivi','Compte · suivi de colis'],['compte-profil','Compte · profil et adresse'],['merci','Merci (après inscription)'],['panier','Panier'],['connexion','Commande · connexion'],['livraison','Commande · livraison'],['paiement','Commande · paiement'],['confirmation','Confirmation'],['faq','FAQ'],['contact','Contact'],['cgv','CGV'],['cgu','CGU'],['mentions','Mentions légales'],['confidentialite','Politique de confidentialité'],['cookies','Politique cookies'],['retractation','Se rétracter'],['merci-newsletter','Merci (newsletter)'],['page-inexistante','Page 404']];
 const TITLES={accueil:'Infusions énergisantes 100 % plantes, sans sucre | yuzaa',
 infusions:'Nos infusions énergisantes aux plantes : Éveil, Focus, Rush | yuzaa',
 coffrets:'Coffrets et accessoires : Découverte, Pack Partiels, boule à thé | yuzaa',
@@ -13,7 +13,7 @@ engagements:'Nos engagements : plantes tracées, sans sucre, carton recyclé | y
 blog:'Blog : caféine, plantes énergisantes et rituels d\'infusion | yuzaa',
 faq:'FAQ : caféine, préparation, livraison et retours | yuzaa',
 contact:'Contact : une question sur nos infusions ? | yuzaa',
-cgv:'Conditions générales de vente | yuzaa',cgu:'Conditions générales d\'utilisation | yuzaa',mentions:'Mentions légales et confidentialité | yuzaa',
+cgv:'Conditions générales de vente | yuzaa',cgu:'Conditions générales d\'utilisation | yuzaa',mentions:'Mentions légales | yuzaa',confidentialite:'Politique de confidentialité et données personnelles (RGPD) | yuzaa',cookies:'Politique cookies et traceurs | yuzaa',retractation:'Se rétracter d\'une commande | yuzaa',
 panier:'Mon panier | yuzaa',connexion:'Connexion | yuzaa',livraison:'Livraison | yuzaa',paiement:'Paiement sécurisé | yuzaa',confirmation:'Commande confirmée | yuzaa',
 compte:'Mon compte | yuzaa','compte-commandes':'Mes commandes | yuzaa','compte-profil':'Mon profil et mon adresse | yuzaa',suivi:'Suivi de colis | yuzaa',
 merci:'Bienvenue chez yuzaa | yuzaa','merci-newsletter':'Inscription à la newsletter confirmée | yuzaa'};
@@ -64,11 +64,14 @@ engagements:"Plantes tracées, sans sucre ajouté, emballages en carton recyclé
 blog:"Le journal yuzaa : caféine, plantes énergisantes, rituels d'infusion et recettes pour vos journées chargées.",
 faq:"Caféine, préparation, livraison, retours, code de bienvenue : toutes les réponses à vos questions sur les infusions yuzaa.",
 contact:"Une question sur une infusion ou une commande ? Contactez l'équipe yuzaa par e-mail ou par téléphone, du lundi au vendredi.",
-cgv:"Conditions générales de vente de yuzaa : commandes, prix, livraison, rétractation et retours.",
-cgu:"Conditions générales d'utilisation du site yuzaa.",
-mentions:"Mentions légales et politique de confidentialité du site yuzaa.",
+cgv:"Conditions générales de vente de yuzaa : commande, prix, paiement, livraison, rétractation de 14 jours, retours gratuits 30 jours, garanties légales et médiation.",
+cgu:"Conditions générales d'utilisation du site yuzaa : accès, compte client, avis, propriété intellectuelle, responsabilité.",
+mentions:"Mentions légales du site yuzaa : éditeur, hébergeurs, activité, propriété intellectuelle et contact.",
+confidentialite:"Politique de confidentialité yuzaa (RGPD) : données collectées, finalités, durées de conservation, destinataires et exercice de vos droits.",
+cookies:"Politique cookies de yuzaa : traceurs nécessaires, mesure d'audience avec votre accord, durées et gestion de vos choix.",
+retractation:"Exercez votre droit de rétractation de 14 jours sur une commande yuzaa, en ligne, avec accusé de réception immédiat.",
 panier:"Votre panier yuzaa. Livraison à domicile offerte dès 35 €, retours gratuits sous 30 jours."};
-const NOINDEX=['panier','connexion','livraison','paiement','confirmation','compte','compte-commandes','compte-profil','suivi','merci','merci-newsletter','page-inexistante'];
+const NOINDEX=['panier','connexion','livraison','paiement','confirmation','compte','compte-commandes','compte-profil','suivi','merci','merci-newsletter','page-inexistante','retractation'];
 function seoMeta(r,art){const strip=ldStrip;const nf=!known(r);
  let d=DESCS[r];
  if(!d&&art)d=strip(art.chapo||art.d||art.t);
