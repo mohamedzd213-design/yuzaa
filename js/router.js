@@ -31,8 +31,9 @@ const abs=u=>SITE+'/'+String(u).replace(/^\//,'');
 const FRMOIS=['janvier','février','mars','avril','mai','juin','juillet','août','septembre','octobre','novembre','décembre'];
 const isoDate=s=>{const m=String(s||'').match(/(\d{1,2})\s+([a-zéû]+)\s+(\d{4})/i);if(!m)return undefined;const mo=FRMOIS.indexOf(m[2].toLowerCase());return mo<0?undefined:`${m[3]}-${String(mo+1).padStart(2,'0')}-${m[1].padStart(2,'0')}`;};
 const ldStrip=h=>String(h||'').replace(/<[^>]+>/g,'').replace(/@@[^@]*@@/g,'').replace(/\s+/g,' ').trim();
-// Livraison (4,90 €, offerte dès 35 €, 48 h en France) et retours gratuits sous 30 jours : lus par Google pour les fiches marchand
-const ldShip=[{'@type':'OfferShippingDetails',shippingRate:{'@type':'MonetaryAmount',value:'4.90',currency:'EUR'},shippingDestination:{'@type':'DefinedRegion',addressCountry:'FR'},deliveryTime:{'@type':'ShippingDeliveryTime',handlingTime:{'@type':'QuantitativeValue',minValue:0,maxValue:0,unitCode:'DAY'},transitTime:{'@type':'QuantitativeValue',minValue:1,maxValue:2,unitCode:'DAY'}}}];
+// Livraison (point relais 3,90 €, offert dès 35 €, 3 à 5 j ; domicile 5,90 €, offert dès 50 €, 48 h) et retours gratuits sous 30 jours : lus par Google pour les fiches marchand
+const ldShipOne=(v,a,b)=>({'@type':'OfferShippingDetails',shippingRate:{'@type':'MonetaryAmount',value:v,currency:'EUR'},shippingDestination:{'@type':'DefinedRegion',addressCountry:'FR'},deliveryTime:{'@type':'ShippingDeliveryTime',handlingTime:{'@type':'QuantitativeValue',minValue:0,maxValue:1,unitCode:'DAY'},transitTime:{'@type':'QuantitativeValue',minValue:a,maxValue:b,unitCode:'DAY'}}});
+const ldShip=[ldShipOne('3.90',3,5),ldShipOne('5.90',1,2)];
 const ldRetour={'@type':'MerchantReturnPolicy',applicableCountry:'FR',returnPolicyCategory:'https://schema.org/MerchantReturnFiniteReturnWindow',merchantReturnDays:30,returnMethod:'https://schema.org/ReturnByMail',returnFees:'https://schema.org/FreeReturn'};
 const ldOffer=(price,name,url)=>({'@type':'Offer',name,price:price.toFixed(2),priceCurrency:'EUR',availability:'https://schema.org/InStock',itemCondition:'https://schema.org/NewCondition',url,seller:{'@id':SITE+'/#org'},shippingDetails:ldShip,hasMerchantReturnPolicy:ldRetour});
 function ldProduct(d){const p=P[d],url=SITE+'/produit-'+d;return{'@type':'Product','@id':url+'#produit',name:`${p.name}, infusion ${andList(p.plants)}`,description:`${p.desc} ${p.mg} mg de caféine naturelle par tasse, sans sucre ajouté.`,image:[abs(IMG[d+'S']),abs(IMG[d+'B']),abs(IMG[d+'F'])],brand:{'@type':'Brand',name:'yuzaa'},category:'Infusion énergisante aux plantes',sku:'YZ-'+d.toUpperCase(),url,
@@ -55,7 +56,7 @@ function ldPage(r,art){const g=[];
  else if(r==='contact')g.push({'@type':'ContactPage',name:'Contacter yuzaa',url:SITE+'/contact',about:{'@id':SITE+'/#org'}});
  else if(r==='pros')g.push({'@type':'Service',name:'Infusions yuzaa pour les professionnels',serviceType:'Fourniture d\'infusions pour cafés, coworkings et BDE',provider:{'@id':SITE+'/#org'},areaServed:'FR',url:SITE+'/pros'},ldCrumb([['Accueil','/'],['Nos offres B2B','/pros']]));
  return g.length?{'@context':'https://schema.org','@graph':g}:null;}
-const DESCS={accueil:"Infusions énergisantes aux plantes : caféine naturelle de guayusa, maté et guarana, sans sucre ajouté. En vrac ou en sachets. Livraison offerte dès 35 €.",
+const DESCS={accueil:"Infusions énergisantes aux plantes : caféine naturelle de guayusa, maté et guarana, sans sucre ajouté. En vrac ou en sachets. Livraison offerte en point relais dès 35 €.",
 infusions:"Éveil, Focus et Rush : trois infusions énergisantes 100 % plantes, de 40 à 80 mg de caféine naturelle par tasse. En vrac 100 g ou en sachets.",
 coffrets:"Coffret Découverte, Pack Partiels et boule à thé portable : goûtez la gamme yuzaa ou faites le plein des trois recettes.",
 pros:"Cafés, coworkings, BDE : proposez les infusions énergisantes yuzaa à vos clients et à vos membres. Formats et tarifs sur devis.",
@@ -70,7 +71,7 @@ mentions:"Mentions légales du site yuzaa : éditeur, hébergeurs, activité, pr
 confidentialite:"Politique de confidentialité yuzaa (RGPD) : données collectées, finalités, durées de conservation, destinataires et exercice de vos droits.",
 cookies:"Politique cookies de yuzaa : traceurs nécessaires, mesure d'audience avec votre accord, durées et gestion de vos choix.",
 retractation:"Exercez votre droit de rétractation de 14 jours sur une commande yuzaa, en ligne, avec accusé de réception immédiat.",
-panier:"Votre panier yuzaa. Livraison à domicile offerte dès 35 €, retours gratuits sous 30 jours."};
+panier:"Votre panier yuzaa. Livraison offerte en point relais dès 35 € et à domicile dès 50 €, retours gratuits sous 30 jours."};
 const NOINDEX=['panier','connexion','livraison','paiement','confirmation','compte','compte-commandes','compte-profil','suivi','merci','merci-newsletter','page-inexistante','retractation'];
 function seoMeta(r,art){const strip=ldStrip;const nf=!known(r);
  let d=DESCS[r];

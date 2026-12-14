@@ -1,58 +1,58 @@
 {
- "date": "2026-12-13T22:54:03.518Z",
+ "date": "2026-12-14T00:16:33.964Z",
  "pages": [
   {
    "r": "accueil",
-   "kb": 237,
-   "text": 6691,
+   "kb": 241,
+   "text": 6858,
    "h1": 1
   },
   {
    "r": "infusions",
-   "kb": 218,
+   "kb": 221,
    "text": 1935,
    "h1": 1
   },
   {
    "r": "produit-eveil",
-   "kb": 226,
-   "text": 4098,
+   "kb": 227,
+   "text": 4114,
    "h1": 1
   },
   {
    "r": "produit-focus",
-   "kb": 225,
-   "text": 3989,
+   "kb": 227,
+   "text": 4005,
    "h1": 1
   },
   {
    "r": "produit-rush",
-   "kb": 225,
-   "text": 4008,
+   "kb": 227,
+   "text": 4024,
    "h1": 1
   },
   {
    "r": "coffrets",
-   "kb": 216,
+   "kb": 218,
    "text": 1521,
    "h1": 1
   },
   {
    "r": "coffret-decouverte",
-   "kb": 214,
-   "text": 2054,
+   "kb": 215,
+   "text": 2179,
    "h1": 1
   },
   {
    "r": "coffret-partiels",
-   "kb": 214,
-   "text": 2055,
+   "kb": 215,
+   "text": 2180,
    "h1": 1
   },
   {
    "r": "coffret-boule",
-   "kb": 211,
-   "text": 1322,
+   "kb": 212,
+   "text": 1447,
    "h1": 1
   },
   {
@@ -63,98 +63,98 @@
   },
   {
    "r": "histoire",
-   "kb": 210,
+   "kb": 211,
    "text": 3567,
    "h1": 1
   },
   {
    "r": "engagements",
-   "kb": 218,
+   "kb": 219,
    "text": 2149,
    "h1": 1
   },
   {
    "r": "blog",
-   "kb": 207,
+   "kb": 208,
    "text": 1213,
    "h1": 1
   },
   {
    "r": "faq",
-   "kb": 211,
-   "text": 3582,
+   "kb": 212,
+   "text": 3749,
    "h1": 1
   },
   {
    "r": "contact",
-   "kb": 203,
+   "kb": 204,
    "text": 413,
    "h1": 1
   },
   {
    "r": "cgv",
-   "kb": 217,
-   "text": 15484,
+   "kb": 219,
+   "text": 16263,
    "h1": 1
   },
   {
    "r": "cgu",
-   "kb": 206,
+   "kb": 207,
    "text": 6135,
    "h1": 1
   },
   {
    "r": "mentions",
-   "kb": 203,
+   "kb": 204,
    "text": 2874,
    "h1": 1
   },
   {
    "r": "confidentialite",
-   "kb": 209,
-   "text": 7241,
+   "kb": 210,
+   "text": 7300,
    "h1": 1
   },
   {
    "r": "cookies",
-   "kb": 204,
+   "kb": 205,
    "text": 3654,
    "h1": 1
   },
   {
    "r": "article-boisson-energisante",
-   "kb": 218,
-   "text": 6276,
+   "kb": 219,
+   "text": 6289,
    "h1": 1
   },
   {
    "r": "article-cafeine-moment",
-   "kb": 218,
-   "text": 5929,
+   "kb": 219,
+   "text": 5942,
    "h1": 1
   },
   {
    "r": "article-trois-plantes",
-   "kb": 219,
-   "text": 6254,
+   "kb": 220,
+   "text": 6267,
    "h1": 1
   },
   {
    "r": "article-bien-infuser",
-   "kb": 217,
-   "text": 5456,
+   "kb": 218,
+   "text": 5469,
    "h1": 1
   },
   {
    "r": "article-rituels-examens",
-   "kb": 218,
-   "text": 5645,
+   "kb": 219,
+   "text": 5658,
    "h1": 1
   },
   {
    "r": "article-rush-latte",
-   "kb": 217,
-   "text": 5397,
+   "kb": 218,
+   "text": 5410,
    "h1": 1
   }
  ]

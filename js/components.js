@@ -72,18 +72,26 @@ const p2=n=>String(n).padStart(2,'0');
 const fmtDay=d=>`${JOURS[d.getDay()]} ${d.getDate()} ${MOIS[d.getMonth()]}`;
 const fmtShort=s=>{const d=new Date(s);return p2(d.getDate())+'/'+p2(d.getMonth()+1)+'/'+d.getFullYear();};
 const fmtTime=d=>`${p2(d.getDate())}/${p2(d.getMonth()+1)} · ${p2(d.getHours())}:${p2(d.getMinutes())}`;
-function ost(o){const t0=new Date(o.date),ship=addBD(t0,1),del=addBD(t0,2);ship.setHours(10,0,0,0);del.setHours(12,0,0,0);const now=new Date();const k=now<ship?'prep':now<del?'ship':'done';return{k,t0,ship,del,pill:k==='prep'?'En préparation':k==='ship'?'En livraison':'Livrée',label:k==='prep'?'Commande en préparation':k==='ship'?'Colis en cours de livraison':'Commande livrée'};}
+function ost(o){const t0=new Date(o.date),ship=addBD(t0,1),del=addBD(t0,o.liv==='relais'?(SHIPM.relais.jours):2);ship.setHours(10,0,0,0);del.setHours(12,0,0,0);const now=new Date();const k=now<ship?'prep':now<del?'ship':'done';return{k,t0,ship,del,pill:k==='prep'?'En préparation':k==='ship'?'En livraison':'Livrée',label:k==='prep'?'Commande en préparation':k==='ship'?'Colis en cours de livraison':'Commande livrée'};}
 const itemsTxt=o=>o.items.map(i=>i[2]+(i[1]>1?' × '+i[1]:'')).join(', ');
 const miniTrack=s=>`<ol class="mtrack"><li class="done">Confirmée</li><li class="${s.k==='prep'?'now':'done'}">${s.k==='prep'?'En préparation':'Expédiée'}</li><li class="${s.k==='done'?'done':s.k==='ship'?'now':''}">Livrée</li></ol>`;
 
 /* ---------- Panier ---------- */
+/* Livraison (décision MOMO 14/12/2026, tarifs réels) : point relais par défaut, domicile en option.
+   Seuils de gratuité calculés après le code de bienvenue (qui ne s'applique qu'aux produits). */
+const SHIPM={relais:{id:'relais',court:'Point relais',lab:'Point relais ou locker Mondial Relay',delai:'3 à 5 jours ouvrés',prix:3.9,free:35,jours:5},domicile:{id:'domicile',court:'À domicile',lab:'À domicile avec Colissimo',delai:'48 h',prix:5.9,free:50,jours:2}};
 const FREE=35;
+const shipMode=()=>SHIPM[state.ship]||SHIPM.relais;
+const shipTxt=()=>'Point relais 3,90 €, offert dès 35 € · à domicile en 48 h 5,90 €, offert dès 50 €';
+/* Choix du mode : boutons radio, réutilisés au panier et à l'étape Livraison */
+function shipChoice(t){const m=shipMode().id,net=t.sub-t.disc;return `<fieldset class="shipc"><legend>Mode de livraison</legend>${Object.values(SHIPM).map(M=>{const fr=net>=M.free;return `<label class="shipc-o${M.id===m?' on':''}"><input type="radio" name="shipm" value="${M.id}"${M.id===m?' checked':''}><span class="shipc-t"><b>${M.lab}</b><small>${M.delai} · offert dès ${M.free} €</small></span><b class="shipc-p">${fr?'Offert':eur(M.prix)}</b></label>`;}).join('')}</fieldset>`;}
+function shipJauge(t,cls){const M=t.mode,net=t.sub-t.disc,left=Math.max(0,M.free-net);return `<div class="${cls} ${t.free?'ok':''}"><${cls==='jauge'?'span class="jauge-t"':'p'}>${ico.truck}<span>${t.free?`<b>Livraison ${M.id==='relais'?'en point relais':'à domicile'} offerte.</b>`:`Plus que <b>${eur(left)}</b> pour la livraison offerte ${M.id==='relais'?'en point relais':'à domicile'}.`}</span></${cls==='jauge'?'span':'p'}><div class="bar"><i style="width:${t.free?100:Math.min(100,net/M.free*100)}%"></i></div></div>`;}
 /* La boule à thé n'est utile qu'avec du vrac, et le Coffret Découverte la contient déjà */
 const wantBoule=()=>!state.cart.boule&&!state.cart.decouverte&&Object.keys(state.cart).some(k=>P[k]||k==='partiels');
 function lineInfo(k){if(P[k])return{name:P[k].name,sub:P[k].key+' · vrac 100 g',price:P[k].price,media:tinSVG(k)};if(k.startsWith('sachets-')){const d=k.slice(8);return{name:P[d].name+' · sachets',sub:'Boîte de 20 sachets',price:6.9,media:tinSVG(d)};}const c=C[k];return{name:c.name,sub:c.contenu,price:c.price,media:cmedia(k)};}
-function totals(){let sub=0;for(const[k,q]of Object.entries(state.cart)){sub+=lineInfo(k).price*q;}const disc=state.promo?sub*0.1:0;const free=(sub-disc)>=FREE;const ship=sub===0?0:free?0:4.9;return{sub,disc,ship,free,tot:sub-disc+ship};}
+function totals(){let sub=0;for(const[k,q]of Object.entries(state.cart)){sub+=lineInfo(k).price*q;}const disc=state.promo?sub*0.1:0;const mode=shipMode();const free=(sub-disc)>=mode.free;const ship=sub===0?0:free?0:mode.prix;return{sub,disc,ship,free,mode,tot:sub-disc+ship};}
 function count(){const n=Object.values(state.cart).reduce((a,b)=>a+b,0);const el=$('#count');el.textContent=n;el.hidden=n===0;saveCart();}
-function saveCart(){if(!DEMO)LS.set('yz-cart',{cart:state.cart,promo:state.promo});}
+function saveCart(){if(!DEMO)LS.set('yz-cart',{cart:state.cart,promo:state.promo,ship:state.ship||'relais',relais:state.relais||''});}
 /* Annonce discrète pour les lecteurs d'écran (zone #sr-live du gabarit) */
 function srSay(t){const z=$('#sr-live');if(!z)return;z.textContent='';setTimeout(()=>{z.textContent=t;},60);}
 function toast(html){const t=$('#toast');t.innerHTML=html;t.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>t.classList.remove('on'),2800);}
@@ -99,11 +107,11 @@ function wTicket(mini){if(state.promo||(me&&me.orders.length))return '';const su
 function wRefresh(){if(cur()==='panier')render(true);if(!$('#cdr').hidden)cdrRefresh();}
 function cdrHTML(hl){const keys=Object.keys(state.cart);const n=Object.values(state.cart).reduce((a,b)=>a+b,0);const nEl=$('#cdr-n');if(nEl)nEl.textContent=n?`(${n})`:'';
  if(!keys.length)return `<div class="cdr-empty"><p class="cdr-empty-t">Votre panier est vide.</p><p class="muted">Trois recettes, trois niveaux de caféine : trouvez celle qui vous correspond.</p><div class="cdr-recs">${['eveil','focus','rush'].map(d=>`<a class="cdr-rec rc-${d}" href="#produit-${d}" data-cdrclose>${pkImg(IMG[d+'F'],'')}<b>${P[d].name}</b><span>${P[d].mg} mg · ${eur(P[d].price)}</span></a>`).join('')}</div><a class="btn btn-primary btn-block" href="#infusions" data-cdrclose>Découvrir les infusions</a></div>`;
- const t=totals();const left=Math.max(0,FREE-(t.sub-t.disc));
- return `<div class="cdr-ship ${t.free?'ok':''}"><p>${ico.truck}<span>${t.free?'<b>Livraison à domicile offerte.</b>':`Plus que <b>${eur(left)}</b> pour la livraison offerte.`}</span></p><div class="bar"><i style="width:${t.free?100:Math.min(100,(t.sub-t.disc)/FREE*100)}%"></i></div></div>
+ const t=totals();
+ return `${shipJauge(t,'cdr-ship')}
  <ul class="cdr-lines">${keys.map(k=>{const l=lineInfo(k);return `<li class="cdr-line${k===hl?' is-new':''}"><span class="cdr-media">${l.media}</span><div class="cdr-info"><b>${l.name}</b><span class="t-sm muted">${l.sub}</span><div class="cdr-row"><div class="qty qty-s"><button type="button" data-q="${k}" data-d="-1" aria-label="Retirer un ${esc(l.name)}">−</button><span>${state.cart[k]}</span><button type="button" data-q="${k}" data-d="1" aria-label="Ajouter un ${esc(l.name)}">+</button></div><b class="cdr-p">${eur(l.price*state.cart[k])}</b></div><button class="cdr-rm" type="button" data-rm="${k}">Retirer</button></div></li>`}).join('')}</ul>
  ${wantBoule()?`<div class="cdr-up"><span class="cdr-media">${bouleSVG()}</span><div><b>Boule à thé portable</b><span class="t-sm muted">Pour infuser votre vrac partout · 8,90 €</span></div><button class="btn btn-ghost btn-sm" type="button" data-add="boule">Ajouter</button></div>`:''}
- <div class="cdr-f"><div class="cdr-tot"><span>Sous-total</span><b>${eur(t.sub-t.disc)}</b></div><p class="t-cap">Livraison ${t.free?'offerte':'4,90 €, offerte dès 35 €'}.</p>${wTicket(true)}
+ <div class="cdr-f"><div class="cdr-tot"><span>Sous-total</span><b>${eur(t.sub-t.disc)}</b></div><p class="t-cap">${t.free?`Livraison ${t.mode.id==='relais'?'en point relais':'à domicile'} offerte.`:shipTxt()+'.'}</p>${wTicket(true)}
  <a class="btn btn-primary btn-block" href="#${state.logged?'livraison':'connexion'}" data-cdrclose>Commander</a><a class="btn btn-ghost btn-block" href="#panier" data-cdrclose>Voir le panier</a>
  <p class="cdr-safe">${ico.lock}Paiement sécurisé · retours gratuits sous 30 jours</p></div>`;}
 function cdrRefresh(hl){const b=$('#cdr-b');if(b){b.innerHTML=cdrHTML(hl);pathLinks(b);}}
